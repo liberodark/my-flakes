@@ -34,6 +34,9 @@
         linux-jovian = {
           linuxPackages_jovian = pkgs.linuxPackagesFor (pkgs.callPackage ./pkgs/linux-jovian/default.nix { });
         };
+
+        jondo-launcher = pkgs.callPackage ./pkgs/jondo-launcher/package.nix { };
+        isJondoSystem = system == "x86_64-linux";
       in
       {
         packages = {
@@ -59,6 +62,9 @@
           linuxPackages_6_18_bore_bc250 = linux-bc250.linuxPackages_6_18_bore_bc250.kernel;
           linuxPackages_6_12_kctf = linux-kctf.linuxPackages_6_12_kctf.kernel;
           linuxPackages_jovian = linux-jovian.linuxPackages_jovian.kernel;
+        }
+        // nixpkgs.lib.optionalAttrs isJondoSystem {
+          jondo-launcher = jondo-launcher;
         };
 
         kernelPackages = {
@@ -101,6 +107,12 @@
           nom-rs = flake-utils.lib.mkApp {
             drv = nom-rs;
             name = "nom";
+          };
+        }
+        // nixpkgs.lib.optionalAttrs isJondoSystem {
+          jondo-launcher = flake-utils.lib.mkApp {
+            drv = jondo-launcher;
+            name = "jondo-launcher";
           };
         };
       }
