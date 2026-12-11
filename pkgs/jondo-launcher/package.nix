@@ -20,7 +20,7 @@
 }:
 
 let
-  version = "1.0.62";
+  version = "1.0.67";
 
   unwrapped = buildDotnetModule {
     pname = "jondo-launcher-unwrapped";
@@ -30,7 +30,7 @@ let
       owner = "Keka-Bron";
       repo = "JondoEmu";
       tag = "v${version}";
-      hash = "sha256-53/+xBpOjcR10MUgR8hG2DTRXFZ3suncbCN0rEwKE9g=";
+      hash = "sha256-NwfMTE5bxZsyHPSD6KODVfPQtk+GMVW6gBH+/0JLMCw=";
     };
 
     projectFile = "Jondo.Unity.Launcher/Jondo.Unity.Launcher.csproj";
